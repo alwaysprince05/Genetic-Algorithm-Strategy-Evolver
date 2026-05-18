@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora HFT - Algo Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="hft-terminal">
+        <!-- Top Navigation -->
+        <header class="terminal-header">
+            <div class="logo">
+                <span class="neon-text">AURORA</span> <span class="dim-text">ALGO ENGINE v2.0</span>
+            </div>
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span id="systemStatus">SYSTEM READY</span>
+                <div class="clock" id="clock">00:00:00</div>
+            </div>
+        </header>
+
+        <div class="terminal-body">
+            <!-- Sidebar Controls -->
+            <aside class="sidebar">
+                <div class="panel">
+                    <h2 class="panel-title">GA PARAMETERS</h2>
+                    <form id="gaForm">
+                        <div class="input-group">
+                            <label>MARKET REGIME</label>
+                            <select id="marketRegime" class="custom-select">
+                                <option value="random">Random Walk</option>
+                                <option value="bull">Bull Market</option>
+                                <option value="bear">Bear Market</option>
+                                <option value="volatile">High Volatility</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>POPULATION SIZE</label>
+                            <input type="number" id="popSize" value="80" min="10" max="500">
+                        </div>
+                        <div class="input-group">
+                            <label>GENERATIONS</label>
+                            <input type="number" id="generations" value="20" min="5" max="100">
+                        </div>
+                        <div class="input-group">
+                            <label>MUTATION RATE</label>
+                            <input type="number" id="mutationRate" value="0.1" step="0.01" min="0.01" max="1.0">
+                        </div>
+                        <button type="submit" id="runBtn" class="btn-terminal">INITIATE EVOLUTION</button>
+                    </form>
+                </div>
+
+                <div class="panel mt-3">
+                    <h2 class="panel-title">OPTIMIZED RULES</h2>
+                    <div class="rule-box">
+                        <div class="rule-row"><span>MA_SHORT</span> <span class="value number" id="bestMaShort">--</span></div>
+                        <div class="rule-row"><span>MA_LONG</span> <span class="value number" id="bestMaLong">--</span></div>
+                        <div class="rule-row"><span>BUY_THRESH</span> <span class="value number" id="bestBuyThresh">--</span></div>
+                        <div class="rule-row"><span>SELL_THRESH</span> <span class="value number" id="bestSellThresh">--</span></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Dashboard -->
+            <main class="dashboard-main">
+                <!-- Top Metrics Row -->
+                <div class="metrics-row">
+                    <div class="metric-box glass-panel">
+                        <span class="metric-label">TOTAL RETURN</span>
+                        <span class="metric-value number" id="totalReturn">0.00%</span>
+                    </div>
+                    <div class="metric-box glass-panel">
+                        <span class="metric-label">SHARPE RATIO</span>
+                        <span class="metric-value number" id="sharpeRatio">0.00</span>
+                    </div>
+                    <div class="metric-box glass-panel">
+                        <span class="metric-label">MAX DRAWDOWN</span>
+                        <span class="metric-value number" id="drawdown">0.00%</span>
+                    </div>
+                    <div class="metric-box glass-panel">
+                        <span class="metric-label">WIN RATE</span>
+                        <span class="metric-value number" id="winRate">0.00%</span>
+                    </div>
+                    <div class="metric-box glass-panel">
+                        <span class="metric-label">TRADES</span>
+                        <span class="metric-value number" id="numTrades">0</span>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="charts-area">
+                    <div class="chart-panel main-chart">
+                        <div class="panel-header">EQUITY CURVE vs ASSET PRICE</div>
+                        <div class="chart-wrapper">
+                            <canvas id="equityChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="bottom-charts">
+                        <div class="chart-panel">
+                            <div class="panel-header">FITNESS CONVERGENCE</div>
+                            <div class="chart-wrapper">
+                                <canvas id="fitnessChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-panel">
+                            <div class="panel-header">PARAMETER EVOLUTION</div>
+                            <div class="chart-wrapper">
+                                <canvas id="paramChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Overlay Loading -->
+        <div id="loadingOverlay" class="hidden">
+            <div class="loader">
+                <div class="scanline"></div>
+                <div class="loader-text">COMPUTING GENETICS...</div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
